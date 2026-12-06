@@ -329,91 +329,159 @@
     .modal-hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .modal-title { font-size: 16px; font-weight: 800; }
 
-    /* Glossy Humo / Uzcard Bank Card */
+    /* Real Plastic Bank Card Widget */
+    .rc-top-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2px; margin-bottom: 12px;
+    }
+    .rc-top-title { font-weight: 800; font-size: 14px; color: var(--text); }
+    .rc-top-id { font-size: 11px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; margin-top: 2px; }
+    .rc-top-id span { color: #38bdf8; font-weight: 700; }
+    .rc-refresh-btn {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: var(--surface-2); border: 1px solid var(--border);
+      color: var(--muted); display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: transform 0.2s, color 0.15s;
+    }
+    .rc-refresh-btn:active { transform: scale(0.9) rotate(120deg); color: var(--text); }
+
     .bank-card {
-      position: relative; overflow: hidden;
-      background: linear-gradient(135deg, #2e1065 0%, #1e1b4b 48%, #0f172a 100%);
-      border: 1px solid rgba(196, 181, 253, 0.28);
-      color: #ffffff; border-radius: 18px; padding: 18px; margin-bottom: 12px;
-      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.42);
+      position: relative; overflow: hidden; user-select: none;
+      background: linear-gradient(to top right, #1d4ed8 0%, #4f46e5 52%, #0ea5e9 100%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff; border-radius: 24px; padding: 20px; margin-bottom: 14px;
+      box-shadow: 0 14px 32px rgba(29, 78, 216, 0.35);
+      display: flex; flex-direction: column; gap: 14px;
     }
     .bank-card::before {
-      content: ""; position: absolute; top: -45px; right: -35px;
-      width: 150px; height: 150px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(251, 191, 36, 0.22), transparent 70%);
+      content: ""; position: absolute; right: -40px; bottom: -40px;
+      width: 175px; height: 175px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12); filter: blur(22px);
       pointer-events: none;
     }
     .bank-card::after {
-      content: ""; position: absolute; bottom: -55px; left: -30px;
-      width: 170px; height: 170px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(139, 92, 246, 0.28), transparent 70%);
+      content: ""; position: absolute; left: -40px; top: -40px;
+      width: 145px; height: 145px; border-radius: 50%;
+      background: rgba(56, 189, 248, 0.24); filter: blur(18px);
       pointer-events: none;
     }
-    .bc-top { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+    .bc-top { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; }
+    .bc-net-pill {
+      padding: 4px 12px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: #ffffff; font-weight: 800; font-size: 11px; letter-spacing: 0.8px; text-transform: uppercase;
+    }
+    .bc-bank-lbl {
+      font-weight: 900; font-size: 12px; color: rgba(255, 255, 255, 0.95);
+      letter-spacing: 0.8px; text-transform: uppercase;
+    }
+    .bc-chip-row { position: relative; z-index: 1; padding-top: 2px; }
     .bc-chip {
-      width: 38px; height: 28px; border-radius: 6px;
-      background: linear-gradient(135deg, #fde68a, #d97706 65%, #f59e0b);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      position: relative;
+      width: 40px; height: 28px; border-radius: 6px;
+      background: linear-gradient(to top right, #f59e0b, #fef08a 52%, #f59e0b);
+      border: 1px solid rgba(180, 83, 9, 0.45);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.18);
+      display: flex; align-items: center; justify-content: center;
     }
-    .bc-chip::after {
-      content: ""; position: absolute; inset: 5px;
-      border: 1px solid rgba(120, 53, 15, 0.45); border-radius: 3px;
+    .bc-chip-inner {
+      width: 24px; height: 16px; border: 1px solid rgba(146, 64, 14, 0.45);
+      border-radius: 2px; display: grid; grid-template-columns: 1fr 1fr; opacity: 0.65;
     }
-    .bc-badge {
-      font-size: 10px; font-weight: 800; letter-spacing: 0.7px;
-      background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.2);
-      padding: 4px 9px; border-radius: 999px; color: #f8fafc;
-    }
+    .bc-chip-inner div:first-child { border-right: 1px solid rgba(146, 64, 14, 0.45); }
     .bc-num-row {
       position: relative; z-index: 1;
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      margin-bottom: 16px;
     }
     .bank-num {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 18px; font-weight: 800; letter-spacing: 1.2px; color: #ffffff;
+      font-size: 17px; font-weight: 900; letter-spacing: 1.4px; color: #ffffff;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
     }
     .bc-copy-btn {
-      background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #fff; border-radius: 10px; padding: 6px 10px;
-      font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+      width: 34px; height: 34px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #ffffff; display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; flex-shrink: 0; transition: transform 0.15s, background 0.15s;
     }
-    .bc-copy-btn:active { transform: scale(0.95); }
-    .bc-foot {
-      position: relative; z-index: 1;
-      display: flex; align-items: flex-end; justify-content: space-between; gap: 8px;
+    .bc-copy-btn:active { transform: scale(0.9); background: rgba(255, 255, 255, 0.28); }
+    .bc-holder-row { position: relative; z-index: 1; padding-top: 2px; }
+    .bank-holder {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.95);
     }
-    .bc-lbl { font-size: 9px; opacity: 0.65; letter-spacing: 0.8px; text-transform: uppercase; }
-    .bank-holder { font-size: 12px; font-weight: 800; letter-spacing: 0.7px; text-transform: uppercase; margin-top: 2px; }
-    .bc-auto { font-size: 10px; font-weight: 800; color: #fde68a; white-space: nowrap; }
 
-    /* Amount + Countdown Box */
-    .amt-box {
-      background: var(--surface-2); border: 1.5px solid var(--border);
-      border-radius: 16px; padding: 14px; text-align: center; margin-bottom: 12px;
+    /* Unique Amount Capsule + Digital Timer + Progress */
+    .rc-pay-section { display: flex; flex-direction: column; gap: 11px; margin-bottom: 13px; }
+    .rc-micro-title {
+      text-align: center; font-size: 10px; font-weight: 900;
+      text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted);
     }
-    .amt-big-row { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 6px 0 8px; }
-    .amt-big { font-size: 24px; font-weight: 900; color: var(--gold); font-variant-numeric: tabular-nums; }
-    .amt-warn {
-      font-size: 11px; font-weight: 700; color: var(--gold);
-      background: var(--gold-soft); border-radius: 10px; padding: 7px 10px; margin-bottom: 10px;
+    .rc-amt-wrap { display: flex; justify-content: center; }
+    .rc-amt-capsule {
+      display: inline-flex; align-items: center; gap: 12px;
+      background: #f1f5f9; border: 1px solid #cbd5e1;
+      padding: 11px 18px; border-radius: 16px;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+    html.dark .rc-amt-capsule {
+      background: rgba(0, 0, 0, 0.52); border-color: rgba(255, 255, 255, 0.15);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+    .amt-big {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 22px; font-weight: 900; color: var(--text);
+      font-variant-numeric: tabular-nums; letter-spacing: -0.3px;
+    }
+    .rc-amt-copy {
+      width: 30px; height: 30px; border-radius: 9px; border: none;
+      background: rgba(15, 23, 42, 0.07); color: var(--text);
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    html.dark .rc-amt-copy { background: rgba(255, 255, 255, 0.1); color: #e2e8f0; }
+    .rc-amt-copy:active { transform: scale(0.9); }
+    .rc-digital-timer {
+      text-align: center; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 24px; font-weight: 900; letter-spacing: 3px;
+      color: var(--green); font-variant-numeric: tabular-nums;
     }
     .prog-track {
-      width: 100%; height: 6px; border-radius: 999px; background: var(--border); overflow: hidden; margin: 8px 0 6px;
+      width: 100%; height: 6px; border-radius: 999px; background: var(--surface-2); overflow: hidden;
     }
     .prog-fill {
       height: 100%; width: 100%; border-radius: 999px;
-      background: linear-gradient(90deg, var(--accent), var(--gold));
-      transition: width 0.9s linear;
+      background: #3b82f6;
+      transition: width 1s linear;
     }
+    .amt-warn {
+      display: flex; align-items: flex-start; gap: 8px;
+      background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3);
+      border-radius: 15px; padding: 11px 12px; font-size: 12px; line-height: 1.45;
+      color: #92400e; text-align: left;
+    }
+    html.dark .amt-warn { color: rgba(253, 230, 138, 0.95); }
+    .amt-warn b { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; text-decoration: underline; color: var(--text); }
     .status-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-size: 12px; font-weight: 800; padding: 5px 12px; border-radius: 999px;
-      background: var(--gold-soft); color: var(--gold); margin-top: 6px;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 9px 12px; border-radius: 13px;
+      background: #111827; border: 1px solid rgba(245, 158, 11, 0.42);
+      font-size: 12px; font-weight: 800; color: #fbbf24;
     }
-    .status-pill.paid { background: var(--green-soft); color: var(--green); }
-    .status-pill.expired { background: var(--red-soft); color: var(--red); }
+    html:not(.dark) .status-pill { background: #fffbeb; color: #b45309; }
+    .status-pill.paid { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+    .status-pill.expired { background: var(--red-soft); border-color: var(--red); color: var(--red); }
+    .ping-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: currentColor;
+      animation: pulseRing 1.4s infinite;
+    }
+    .dep-input-wrap { position: relative; display: flex; align-items: center; margin-bottom: 12px; }
+    .dep-input-wrap .input { padding-right: 54px; font-weight: 800; }
+    .dep-input-sfx {
+      position: absolute; right: 14px; font-size: 12px; font-weight: 900;
+      color: var(--gold); font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .sheet-handle { width: 46px; height: 4px; border-radius: 999px; background: var(--border); margin: 0 auto 12px; }
 
     /* Toast */
     #toast {
@@ -718,62 +786,100 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL: HISOBNI TO'LDIRISH (KARTA KO'RINISHIDA) ==================== -->
-  <div id="deposit-modal" class="modal-backdrop hidden">
+  <!-- ==================== MODAL: HISOBNI TO'LDIRISH (PLASTIK KARTA VIDJETI) ==================== -->
+  <div id="deposit-modal" class="modal-backdrop hidden" onclick="if(event.target === this) closeDepositModal()">
     <div class="modal-sheet">
+      <div class="sheet-handle"></div>
       <div class="modal-hdr">
         <div id="dep-modal-title" class="modal-title">💳 Hisobni to'ldirish</div>
         <button class="icon-btn" onclick="closeDepositModal()">✕</button>
       </div>
 
       <div id="dep-form">
-        <div class="section-label">Tezkor summalar</div>
-        <div class="grid-2" style="margin-bottom:10px;">
-          <button class="opt-btn" onclick="setDepAmt(10000)">10 000 so'm</button>
-          <button class="opt-btn" onclick="setDepAmt(25000)">25 000 so'm</button>
-          <button class="opt-btn" onclick="setDepAmt(50000)">50 000 so'm</button>
-          <button class="opt-btn" onclick="setDepAmt(100000)">100 000 so'm</button>
+        <div class="section-label">Summani tanlang:</div>
+        <div class="grid-3" style="margin-bottom:10px;">
+          <button class="opt-btn" onclick="setDepAmt(10000)">10,000 so'm</button>
+          <button class="opt-btn" onclick="setDepAmt(25000)">25,000 so'm</button>
+          <button class="opt-btn" onclick="setDepAmt(50000)">50,000 so'm</button>
+          <button class="opt-btn" onclick="setDepAmt(100000)">100,000 so'm</button>
+          <button class="opt-btn" onclick="setDepAmt(200000)">200,000 so'm</button>
+          <button class="opt-btn" onclick="setDepAmt(500000)">500,000 so'm</button>
         </div>
-        <input id="dep-inp" class="input" type="number" min="1000" max="10000000" value="10000" placeholder="Summa (1 000 — 10 000 000)" style="margin-bottom:12px;" />
-        <button id="dep-create-btn" class="btn btn-green" onclick="createDeposit()">💳 To'lov cheki yaratish</button>
+        <div class="dep-input-wrap">
+          <input id="dep-inp" class="input" type="number" min="1000" max="10000000" value="10000" placeholder="Masalan: 35000" />
+          <span class="dep-input-sfx">so'm</span>
+        </div>
+        <button id="dep-create-btn" class="btn btn-gold" onclick="createDeposit()">To'lov qilish</button>
       </div>
 
       <div id="dep-receipt" class="hidden">
-        <!-- Glossy Humo/Uzcard Bank Card -->
+        <!-- Yuqori qator: Kartaga to'lov & To'lov raqami & Yangilash -->
+        <div class="rc-top-row">
+          <div>
+            <div class="rc-top-title">Kartaga to'lov</div>
+            <div class="rc-top-id">To'lov raqami: <span id="rc-order-id-lbl">#ORD-0000</span></div>
+          </div>
+          <button class="rc-refresh-btn" onclick="checkOrderStatusManual()" title="Holatni yangilash">
+            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+          </button>
+        </div>
+
+        <!-- Haqiqiy Plastik Karta Vidjeti -->
         <div class="bank-card">
           <div class="bc-top">
-            <div class="bc-chip"></div>
-            <span id="rc-order-badge" class="bc-badge">HUMO / UZCARD • #0</span>
+            <span id="rc-card-net" class="bc-net-pill">HUMO</span>
+            <span class="bc-bank-lbl">BANK KARTASI</span>
           </div>
+
+          <div class="bc-chip-row">
+            <div class="bc-chip">
+              <div class="bc-chip-inner"><div></div><div></div></div>
+            </div>
+          </div>
+
           <div class="bc-num-row">
             <span id="rc-card" class="bank-num">---- ---- ---- ----</span>
-            <button class="bc-copy-btn" onclick="copyText(document.getElementById('rc-card').innerText.replace(/\s+/g,''), 'Karta raqami nusxalandi! 💳')">📋 Nusxa</button>
+            <button class="bc-copy-btn" onclick="copyText(document.getElementById('rc-card').innerText.replace(/\s+/g,''), 'Karta raqami nusxalandi! 💳')" title="Karta raqamini nusxalash">
+              <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+            </button>
           </div>
-          <div class="bc-foot">
-            <div>
-              <div class="bc-lbl">Karta egasi</div>
-              <div id="rc-holder" class="bank-holder">---</div>
-            </div>
-            <div class="bc-auto">⚡️ AVTO-TO'LOV</div>
+
+          <div class="bc-holder-row">
+            <span id="rc-holder" class="bank-holder">---</span>
           </div>
         </div>
 
-        <!-- Exact Amount + Progress Bar -->
-        <div class="amt-box">
-          <div style="font-size:11px;color:var(--muted);font-weight:800;letter-spacing:0.4px;">AYNAN O'TKAZILADIGAN SUMMA</div>
-          <div class="amt-big-row">
-            <span id="rc-amt" class="amt-big">0 so'm</span>
-            <button class="icon-btn" onclick="copyText(String(activeDepositUniqueAmt), 'Aniq summa nusxalandi! 💰')">📋</button>
+        <!-- Noyob Summa va Raqamli Taymer -->
+        <div class="rc-pay-section">
+          <div class="rc-micro-title">TO'LOV SUMMASI</div>
+
+          <div class="rc-amt-wrap">
+            <div class="rc-amt-capsule">
+              <span id="rc-amt" class="amt-big">0 so'm</span>
+              <button class="rc-amt-copy" onclick="copyText(String(activeDepositUniqueAmt), 'Aniq summa nusxalandi! 💰')" title="Summani nusxalash">
+                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+              </button>
+            </div>
           </div>
-          <div id="rc-warn" class="amt-warn">⚠️ Aynan ko'rsatilgan summani o'tkazing!</div>
+
+          <div id="rc-timer" class="rc-digital-timer">05 : 00</div>
+
           <div class="prog-track"><div id="rc-progress-bar" class="prog-fill"></div></div>
-          <div id="rc-timer" style="font-size:12px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums;">Qolgan vaqt: 05:00</div>
-          <div><span id="rc-status" class="status-pill">⏳ To'lov kutilmoqda...</span></div>
+
+          <div class="amt-warn">
+            <span style="font-size:14px;flex-shrink:0;">⚠️</span>
+            <div>Aynan <b id="rc-warn-amt">0 so'm</b> yuboring. Boshqa summa yuborsangiz — hatto 1 so'm farq bo'lsa ham — pul avtomatik hisobingizga tushmaydi.</div>
+          </div>
+
+          <div id="rc-status" class="status-pill">
+            <span class="ping-dot"></span>
+            <span id="rc-status-txt">To'lov kutilmoqda...</span>
+          </div>
         </div>
 
         <div class="grid-2">
           <button id="rc-cancel-btn" class="btn btn-danger" onclick="cancelActiveDeposit()">❌ Bekor qilish</button>
-          <button class="btn btn-ghost" onclick="closeDepositModal()">Yopish</button>
+          <button class="btn btn-ghost" onclick="closeDepositModal()">✕ Yopish</button>
         </div>
       </div>
     </div>
@@ -1285,12 +1391,11 @@
 
     function openDepositModal(prefill) {
       haptic('light');
+      document.getElementById('dep-modal-title').innerText = "💳 Hisobni to'ldirish";
       if (state.activeDeposit && activeDepositOrderId) {
         document.getElementById('dep-form').classList.add('hidden');
         document.getElementById('dep-receipt').classList.remove('hidden');
-        document.getElementById('dep-modal-title').innerText = `🧾 To'lov cheki #${activeDepositOrderId}`;
       } else {
-        document.getElementById('dep-modal-title').innerText = "💳 Hisobni to'ldirish";
         document.getElementById('dep-form').classList.remove('hidden');
         document.getElementById('dep-receipt').classList.add('hidden');
         if (prefill && prefill >= 1000) document.getElementById('dep-inp').value = Math.min(10000000, prefill);
@@ -1333,7 +1438,7 @@
       btn.disabled = true;
       btn.innerText = 'Tayyorlanmoqda...';
       const apiUrl = await ensureApiUrl();
-      if (!apiUrl) { btn.disabled = false; btn.innerText = "💳 To'lov cheki yaratish"; showToast("Server bilan aloqa yo'q"); return; }
+      if (!apiUrl) { btn.disabled = false; btn.innerText = "To'lov qilish"; showToast("Server bilan aloqa yo'q"); return; }
 
       try {
         const res = await apiFetch(`${apiUrl}/api/create_deposit`, {
@@ -1343,7 +1448,7 @@
         });
         const d = await res.json();
         btn.disabled = false;
-        btn.innerText = "💳 To'lov cheki yaratish";
+        btn.innerText = "To'lov qilish";
         if (d && d.success) {
           haptic('success');
           showDepositReceipt(d);
@@ -1357,7 +1462,7 @@
         }
       } catch (e) {
         btn.disabled = false;
-        btn.innerText = "💳 To'lov cheki yaratish";
+        btn.innerText = "To'lov qilish";
         showToast('Tarmoq xatosi');
       }
     }
@@ -1370,27 +1475,29 @@
       activeDepositTotalSec = Math.max(60, Number(d.total_seconds || ((d.timeout_minutes || 5) * 60)));
       activeDepositRemSec = d.remaining_seconds != null ? Number(d.remaining_seconds) : activeDepositTotalSec;
 
-      document.getElementById('dep-modal-title').innerText = `🧾 To'lov cheki #${d.order_id}`;
+      document.getElementById('dep-modal-title').innerText = "💳 Hisobni to'ldirish";
       document.getElementById('dep-form').classList.add('hidden');
       document.getElementById('dep-receipt').classList.remove('hidden');
 
       const rawCard = String(d.card || '').replace(/\s+/g, '');
-      const cardNet = rawCard.startsWith('9') ? 'HUMO' : ((rawCard.startsWith('8') || rawCard.startsWith('5')) ? 'UZCARD' : 'HUMO / UZCARD');
-      document.getElementById('rc-order-badge').innerText = `${cardNet} • #${d.order_id}`;
+      const cardNet = rawCard.startsWith('9') ? 'HUMO' : ((rawCard.startsWith('8') || rawCard.startsWith('5')) ? 'UZCARD' : 'HUMO');
+      document.getElementById('rc-order-id-lbl').innerText = `#ORD-${String(d.order_id).padStart(4, '0')}`;
+      document.getElementById('rc-card-net').innerText = cardNet;
       document.getElementById('rc-card').innerText = rawCard.replace(/(\d{4})/g, '$1 ').trim() || '---- ---- ---- ----';
       document.getElementById('rc-holder').innerText = String(d.holder || '---').toUpperCase();
       document.getElementById('rc-amt').innerText = `${fmt(d.unique_amount)} so'm`;
-      document.getElementById('rc-warn').innerText =
-        `⚠️ Aynan ${fmt(d.unique_amount)} so'm o'tkazing! Balansga +${fmt(d.base_amount || d.unique_amount)} so'm avtomatik tushadi.`;
+      document.getElementById('rc-warn-amt').innerText = `${fmt(d.unique_amount)} so'm`;
 
       const stEl = document.getElementById('rc-status');
       stEl.className = 'status-pill';
-      stEl.innerText = "⏳ To'lov kutilmoqda...";
+      stEl.innerHTML = '<span class="ping-dot"></span><span id="rc-status-txt">To\'lov kutilmoqda...</span>';
 
       clearInterval(depositTimerInt);
       const tick = () => {
-        const mmss = formatMMSS(activeDepositRemSec);
-        document.getElementById('rc-timer').innerText = `Qolgan vaqt: ${mmss}`;
+        const s = Math.max(0, Math.floor(activeDepositRemSec));
+        const mm = String(Math.floor(s / 60)).padStart(2, '0');
+        const ss = String(s % 60).padStart(2, '0');
+        document.getElementById('rc-timer').innerText = `${mm} : ${ss}`;
         const pct = Math.max(0, Math.min(100, (activeDepositRemSec / activeDepositTotalSec) * 100));
         document.getElementById('rc-progress-bar').style.width = `${pct}%`;
         updateDepositBanner();
@@ -1414,6 +1521,13 @@
 
       clearInterval(depositPollInt);
       depositPollInt = setInterval(pollDepositStatus, 3500);
+    }
+
+    async function checkOrderStatusManual() {
+      haptic('light');
+      showToast('Holat tekshirilmoqda... 🔄');
+      await pollDepositStatus();
+      await fetchUserData(false);
     }
 
     async function pollDepositStatus() {
