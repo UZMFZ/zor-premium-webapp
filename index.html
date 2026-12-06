@@ -123,37 +123,21 @@
       padding: 6px 10px; border-radius: 9px; white-space: nowrap; flex-shrink: 0;
     }
 
-    /* Service Cards */
-    .svc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 12px; }
-    .svc-card {
-      position: relative; background: var(--surface); border: 1.5px solid var(--border);
-      border-radius: 16px; padding: 13px; cursor: pointer;
-      box-shadow: var(--shadow); transition: border-color 0.16s, background 0.16s, transform 0.12s;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+    /* Segmented 3-Tab Top Service Switcher */
+    .seg-3 {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 5px; border-radius: 14px; margin-bottom: 12px;
+      box-shadow: var(--shadow);
     }
-    .svc-card-wide {
-      grid-column: span 2; flex-direction: row; align-items: center; padding: 12px 14px;
+    .seg-btn {
+      border: none; background: transparent; color: var(--muted);
+      font-weight: 700; font-size: 13px; padding: 9px 6px; border-radius: 10px;
+      cursor: pointer; white-space: nowrap; transition: all 0.15s;
     }
-    .svc-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-    .svc-ic {
-      width: 38px; height: 38px; border-radius: 12px; font-size: 20px;
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-    }
-    .svc-ic-stars { background: var(--gold-soft); }
-    .svc-ic-prem { background: var(--accent-soft); }
-    .svc-ic-gift { background: var(--rose-soft); }
-    .svc-tag {
-      font-size: 9px; font-weight: 800; letter-spacing: 0.4px; text-transform: uppercase;
-      padding: 3px 7px; border-radius: 7px; white-space: nowrap;
-    }
-    .tag-gold { background: var(--gold-soft); color: var(--gold); }
-    .tag-accent { background: var(--accent-soft); color: var(--sky); }
-    .tag-rose { background: var(--rose-soft); color: var(--rose); }
-    .svc-name { font-weight: 800; font-size: 14px; color: var(--text); }
-    .svc-meta { font-size: 11px; color: var(--muted); font-weight: 600; margin-top: 2px; }
-    .svc-card.active-stars { border-color: var(--gold); background: linear-gradient(160deg, var(--gold-soft), var(--surface) 65%); }
-    .svc-card.active-prem { border-color: var(--accent); background: linear-gradient(160deg, var(--accent-soft), var(--surface) 65%); }
-    .svc-card.active-gift { border-color: var(--rose); background: linear-gradient(160deg, var(--rose-soft), var(--surface) 65%); }
+    .seg-btn.active-stars { background: var(--gold); color: #111827; }
+    .seg-btn.active-prem { background: var(--accent); color: #ffffff; }
+    .seg-btn.active-gift { background: var(--rose); color: #ffffff; }
 
     /* Cards & Surfaces */
     .card {
@@ -532,40 +516,10 @@
 
     <!-- ==================== 1. XIZMATLAR TABI ==================== -->
     <section id="view-services">
-      <!-- Asosiy xizmat kartalari -->
-      <div class="svc-grid">
-        <div id="svc-card-stars" class="svc-card active-stars" onclick="switchService('stars')">
-          <div class="svc-top">
-            <div class="svc-ic svc-ic-stars">⭐️</div>
-            <span class="svc-tag tag-gold">AVTOMAT</span>
-          </div>
-          <div>
-            <div class="svc-name">Telegram Stars</div>
-            <div id="card-star-rate" class="svc-meta">1 ⭐️ = 220 so'm</div>
-          </div>
-        </div>
-
-        <div id="svc-card-premium" class="svc-card" onclick="switchService('premium')">
-          <div class="svc-top">
-            <div class="svc-ic svc-ic-prem">💎</div>
-            <span class="svc-tag tag-accent">VIP</span>
-          </div>
-          <div>
-            <div class="svc-name">Telegram Premium</div>
-            <div class="svc-meta">3 / 6 / 12 oylik</div>
-          </div>
-        </div>
-
-        <div id="svc-card-gift" class="svc-card svc-card-wide" onclick="switchService('gift')">
-          <div style="display:flex;align-items:center;gap:11px;min-width:0;">
-            <div class="svc-ic svc-ic-gift">🎁</div>
-            <div style="min-width:0;">
-              <div class="svc-name">Telegram Giftlar</div>
-              <div class="svc-meta">Yaqinlarga tabrik va anonim sovg'alar</div>
-            </div>
-          </div>
-          <span class="svc-tag tag-rose">Yangi ✨</span>
-        </div>
+      <div class="seg-3">
+        <button id="tab-stars" class="seg-btn active-stars" onclick="switchService('stars')">⭐️ Stars</button>
+        <button id="tab-premium" class="seg-btn" onclick="switchService('premium')">💎 Premium</button>
+        <button id="tab-gift" class="seg-btn" onclick="switchService('gift')">🎁 Gift</button>
       </div>
 
       <!-- STARS -->
@@ -1082,9 +1036,9 @@
       ['stars', 'premium', 'gift'].forEach(s => {
         document.getElementById(`sec-${s}`).classList.toggle('hidden', s !== svc);
       });
-      document.getElementById('svc-card-stars').className = 'svc-card' + (svc === 'stars' ? ' active-stars' : '');
-      document.getElementById('svc-card-premium').className = 'svc-card' + (svc === 'premium' ? ' active-prem' : '');
-      document.getElementById('svc-card-gift').className = 'svc-card svc-card-wide' + (svc === 'gift' ? ' active-gift' : '');
+      document.getElementById('tab-stars').className = 'seg-btn' + (svc === 'stars' ? ' active-stars' : '');
+      document.getElementById('tab-premium').className = 'seg-btn' + (svc === 'premium' ? ' active-prem' : '');
+      document.getElementById('tab-gift').className = 'seg-btn' + (svc === 'gift' ? ' active-gift' : '');
       if (svc === 'gift') loadGifts();
     }
 
@@ -1110,7 +1064,6 @@
       document.getElementById('hdr-balance').innerText = `${fmt(state.balance)} so'm`;
       document.getElementById('prof-balance').innerText = `${fmt(state.balance)} so'm`;
       document.getElementById('star-rate-lbl').innerText = `1 ⭐️ = ${fmt(state.prices.star_price)} so'm`;
-      document.getElementById('card-star-rate').innerText = `1 ⭐️ = ${fmt(state.prices.star_price)} so'm`;
 
       document.getElementById('btn-proof').classList.toggle('hidden', !state.brand.proof_channel);
 
@@ -1118,7 +1071,6 @@
       const presets = [50, 100, 250, 500, 1000, 2500];
       document.getElementById('stars-presets').innerHTML = presets.map(q => `
         <div class="preset-card ${state.selectedStars === q ? 'selected' : ''}" onclick="selectStars(${q})">
-          ${(q === 100 || q === 500) ? '<span class="preset-pop">Mashhur</span>' : ''}
           <div class="preset-qty">${fmt(q)} ⭐️</div>
           <div class="preset-price">${fmt(q * state.prices.star_price)}</div>
         </div>
@@ -1135,34 +1087,21 @@
         btnS.innerText = `💳 Balans to'ldirish (+${fmt(Math.max(1000, starsCost - state.balance))} so'm)`;
       }
 
-      // Premium plans (3/6/12 oy + 1 oy menejer orqali)
+      // Premium plans
       const plans = [
-        { m: 3, price: state.prices.premium_3m, sub: `Oyiga ~${fmt(Math.round(state.prices.premium_3m / 3))} so'm • Rasmiy sovg'a`, tag: '' },
-        { m: 6, price: state.prices.premium_6m, sub: `Oyiga ~${fmt(Math.round(state.prices.premium_6m / 6))} so'm • Qulay tarif`, tag: 'Ommabop' },
-        { m: 12, price: state.prices.premium_12m, sub: `Oyiga ~${fmt(Math.round(state.prices.premium_12m / 12))} so'm • Maksimal tejam`, tag: 'Eng foydali' },
+        { m: 3, price: state.prices.premium_3m, sub: '3 oylik rasmiy sovg‘a obuna' },
+        { m: 6, price: state.prices.premium_6m, sub: '6 oylik qulay tarif' },
+        { m: 12, price: state.prices.premium_12m, sub: '1 yillik eng tejamkor tarif' },
       ];
-      let premHtml = plans.map(pl => `
+      document.getElementById('prem-plans').innerHTML = plans.map(pl => `
         <div class="plan-row ${state.selectedPremMonths === pl.m ? 'selected' : ''}" onclick="selectPrem(${pl.m})">
           <div>
-            <div class="plan-title">💎 ${pl.m} oylik Premium ${pl.tag ? `<span class="plan-pill">${pl.tag}</span>` : ''}</div>
+            <div class="plan-title">💎 ${pl.m} oylik Premium</div>
             <div class="plan-sub">${pl.sub}</div>
           </div>
           <div class="plan-price">${fmt(pl.price)} so'm</div>
         </div>
       `).join('');
-
-      if (state.brand.support) {
-        premHtml += `
-          <div class="plan-row" onclick="openSupport()">
-            <div>
-              <div class="plan-title">⚡️ 1 oylik Premium <span class="plan-pill">Menejer</span></div>
-              <div class="plan-sub">Menejer orqali tezkor ulash (@${escapeHtml(state.brand.support)})</div>
-            </div>
-            <div class="plan-price" style="color:var(--gold);">${fmt(state.prices.premium_1m)} so'm ↗</div>
-          </div>
-        `;
-      }
-      document.getElementById('prem-plans').innerHTML = premHtml;
 
       const premCost = state.prices[`premium_${state.selectedPremMonths}m`];
       document.getElementById('prem-total-lbl').innerText = `${fmt(premCost)} so'm`;
